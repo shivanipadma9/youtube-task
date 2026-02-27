@@ -11,7 +11,32 @@ import {getChannel} from '../../../store/reducers/channels';
 import {getCommentsForVideo} from '../../../store/reducers/comments';
 import {InfiniteScroll} from '../../../components/InfiniteScroll/InfiniteScroll';
 
+
 class WatchContent extends React.Component {
+  state = {
+    watchLater: JSON.parse(localStorage.getItem('watchLater')) || []
+  };
+  addToWatchList = (video) => {
+  const existing = JSON.parse(localStorage.getItem('watchLater')) || [];
+  const alreadyExists = existing.some((v) => v.id === video.id);
+
+  if (!alreadyExists) {
+    existing.push(video);
+    localStorage.setItem('watchLater', JSON.stringify(existing));
+    
+
+    this.setState({ watchLater: existing }); 
+  }
+};
+
+removeFromWatchList = (video) => {
+  let existing = JSON.parse(localStorage.getItem('watchLater')) || [];
+  existing = existing.filter(v => v.id !== video.id);
+  
+  localStorage.setItem('watchLater', JSON.stringify(existing));
+  
+  this.setState({ watchLater: existing });
+};
   render() {
     if (!this.props.videoId) {
       return <div/>
@@ -20,7 +45,7 @@ class WatchContent extends React.Component {
       <InfiniteScroll bottomReachedCallback={this.props.bottomReachedCallback} showLoader={this.shouldShowLoader()}>
         <div className='watch-grid'>
           <Video className='video' id={this.props.videoId}/>
-          <VideoMetadata className='metadata' video={this.props.video}/>
+          <VideoMetadata className='metadata' video={this.props.video} watchLaterList={this.state.watchLater}  addToWatchList={this.addToWatchList} removeFromWatchList={this.removeFromWatchList}/>
           <VideoInfoBox className='video-info-box' video={this.props.video} channel={this.props.channel}/>
           <RelatedVideos className='related-videos' videos={this.props.relatedVideos}/>
           <Comments className='comments' comments={this.props.comments}  amountComments={this.props.amountComments}/>

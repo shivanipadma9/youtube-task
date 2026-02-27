@@ -8,6 +8,8 @@ import {connect} from 'react-redux';
 import {youtubeLibraryLoaded} from './store/actions/api';
 import Trending from './containers/Trending/Trending';
 import Search from './containers/Search/Search';
+import WatchLater from './containers/WatchLater/WatchLater';
+
 
 const API_KEY = "AIzaSyDQi4GUEUJG-qezrNYQz4DEBZKpClYtCQU";
 
@@ -19,6 +21,7 @@ class App extends Component {
           <Route path="/feed/trending" component={Trending}/>
           <Route path="/results" render={() => <Search key={this.props.location.key}/>}/>
           <Route path="/watch" render={() => <Watch key={this.props.location.key}/>}/>
+          <Route path="/watchlater" component={WatchLater}/>
           <Route path="/" component={Home}/>
         </Switch>
       </AppLayout>
