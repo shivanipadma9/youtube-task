@@ -3,9 +3,9 @@ import {Video} from '../../../components/Video/Video';
 import {VideoMetadata} from '../../../components/VideoMetadata/VideoMetadata';
 import {VideoInfoBox} from '../../../components/VideoInfoBox/VideoInfoBox';
 import {Comments} from '../../Comments/Comments';
-import {RelatedVideos} from '../../../components/RelatedVideos/RelatedVideos';
+// import {RelatedVideos} from '../../../components/RelatedVideos/RelatedVideos';
 import './WatchContent.scss';
-import {getAmountComments, getRelatedVideos, getVideoById} from '../../../store/reducers/videos';
+import {getAmountComments, getVideoById} from '../../../store/reducers/videos';
 import {connect} from 'react-redux';
 import {getChannel} from '../../../store/reducers/channels';
 import {getCommentsForVideo} from '../../../store/reducers/comments';
@@ -45,9 +45,9 @@ removeFromWatchList = (video) => {
       <InfiniteScroll bottomReachedCallback={this.props.bottomReachedCallback} showLoader={this.shouldShowLoader()}>
         <div className='watch-grid'>
           <Video className='video' id={this.props.videoId}/>
-          <VideoMetadata className='metadata' video={this.props.video} watchLaterList={this.state.watchLater}  addToWatchList={this.addToWatchList} removeFromWatchList={this.removeFromWatchList}/>
+          <VideoMetadata className='metadata' video={this.props.video} watchLaterList={this.state.watchLater} addToWatchList={this.addToWatchList} removeFromWatchList={this.removeFromWatchList}/>
           <VideoInfoBox className='video-info-box' video={this.props.video} channel={this.props.channel}/>
-          <RelatedVideos className='related-videos' videos={this.props.relatedVideos}/>
+          <div className='related-videos'></div>
           <Comments className='comments' comments={this.props.comments}  amountComments={this.props.amountComments}/>
         </div>
       </InfiniteScroll>
@@ -60,7 +60,7 @@ removeFromWatchList = (video) => {
 
 function mapStateToProps(state, props) {
   return {
-    relatedVideos: getRelatedVideos(state, props.videoId),
+    // relatedVideos: getRelatedVideos(state, props.videoId),
     video: getVideoById(state, props.videoId),
     channel: getChannel(state, props.channelId),
     comments: getCommentsForVideo(state, props.videoId),

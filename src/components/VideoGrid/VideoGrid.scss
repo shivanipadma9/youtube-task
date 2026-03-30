@@ -7,3 +7,14 @@
     margin-bottom: 24px;
   }
 }
+.video-preview{
+  position: relative;
+}
+
+.video-options{
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}

@@ -1,15 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Button, Divider, Icon } from "semantic-ui-react";
 import './VideoMetadata.scss';
 import { Rating } from '../Rating/Rating';
-
+import { ShareModal } from '../VideoPreview/ShareModal';
 export function VideoMetadata(props) {
+  
+  const [isShareModalOpen,setIsShareModalOpen] =useState(false);
 
   if (!props.video || !props.video.statistics) {
-    return <div />;
+    return null; 
   }
-
-
+  
   const isSaved = props.watchLaterList?.some(
     v => v.id === props.video.id
   );
@@ -27,7 +28,7 @@ export function VideoMetadata(props) {
   };
 
   const viewCount = Number(props.video.statistics.viewCount).toLocaleString();
-
+  
   return (
     <div className='video-metadata'>
       <h3>{props.video.snippet.title}</h3>
@@ -41,7 +42,7 @@ export function VideoMetadata(props) {
             dislikeCount={props.video.statistics.dislikeCount}
           />
 
-          <Button basic icon labelPosition='left'>
+          <Button basic icon labelPosition='left' onClick={() => setIsShareModalOpen(true)}>
             <Icon name='share' />
             Share
           </Button>
@@ -66,6 +67,11 @@ export function VideoMetadata(props) {
       </div>
 
       <Divider />
+      <ShareModal 
+        isOpen={isShareModalOpen} 
+        onClose={() => setIsShareModalOpen(false)} 
+        video={props.video} 
+      />
     </div>
   );
 }

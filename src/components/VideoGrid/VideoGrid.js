@@ -21,6 +21,7 @@ export function VideoGrid(props) {
     <React.Fragment>
       <VideoGridHeader title={props.title}/>
       <div className='video-grid'>
+
         {gridItems}
       </div>
       {divider}

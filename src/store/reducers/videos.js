@@ -1,7 +1,7 @@
 import {MOST_POPULAR, MOST_POPULAR_BY_CATEGORY, VIDEO_CATEGORIES} from '../actions/video';
 import {SUCCESS} from '../actions';
 import {createSelector} from 'reselect';
-import {SEARCH_LIST_RESPONSE, VIDEO_LIST_RESPONSE} from '../api/youtube-api-response-types';
+import { VIDEO_LIST_RESPONSE} from '../api/youtube-api-response-types';
 import {VIDEO_DETAILS, WATCH_DETAILS} from '../actions/watch';
 import {getSearchParam} from '../../services/url';
 
@@ -10,7 +10,7 @@ export const initialState = {
   mostPopular: {},
   categories: {},
   byCategory: {},
-  related: {},
+  // related: {},
 };
 export default function videos(state = initialState, action) {
   switch (action.type) {
@@ -114,7 +114,7 @@ function reduceWatchDetails(responses, prevState) {
   // we know that items will only have one element
   // because we explicitly asked for a video with a specific id
   const video = videoDetailResponse.result.items[0];
-  const relatedEntry = reduceRelatedVideosRequest(responses);
+  // const relatedEntry = reduceRelatedVideosRequest(responses);
 
   return {
     ...prevState,
@@ -122,24 +122,24 @@ function reduceWatchDetails(responses, prevState) {
       ...prevState.byId,
       [video.id]: video
     },
-    related: {
-      ...prevState.related,
-      [video.id]: relatedEntry
-    }
+    // related: {
+    //   ...prevState.related,
+    //   [video.id]: relatedEntry
+    // }
   };
 }
 
-function reduceRelatedVideosRequest(responses) {
-  const relatedVideosResponse = responses.find(r => r.result.kind === SEARCH_LIST_RESPONSE);
-  const {pageInfo, items, nextPageToken} = relatedVideosResponse.result;
-  const relatedVideoIds = items.map(video => video.id.videoId);
+// function reduceRelatedVideosRequest(responses) {
+//   const relatedVideosResponse = responses.find(r => r.result.kind === SEARCH_LIST_RESPONSE);
+//   const {pageInfo, items, nextPageToken} = relatedVideosResponse.result;
+//   const relatedVideoIds = items.map(video => video.id.videoId);
 
-  return {
-    totalResults: pageInfo.totalResults,
-    nextPageToken,
-    items: relatedVideoIds
-  };
-}
+//   return {
+//     totalResults: pageInfo.totalResults,
+//     nextPageToken,
+//     items: relatedVideoIds
+//   };
+// }
 
 function reduceVideoDetails(responses, prevState) {
   const videoResponses = responses.filter(response => response.result.kind === VIDEO_LIST_RESPONSE);
@@ -237,20 +237,20 @@ export const videosByCategoryLoaded = createSelector(
 export const getVideoById = (state, videoId) => {
   return state.videos.byId[videoId];
 };
-const getRelatedVideoIds = (state, videoId) => {
-  const related = state.videos.related[videoId];
-  return related ? related.items : [];
-};
-export const getRelatedVideos = createSelector(
-  getRelatedVideoIds,
-  state => state.videos.byId,
-  (relatedVideoIds, videos) => {
-    if (relatedVideoIds) {
-      // filter kicks out null values we might have
-      return relatedVideoIds.map(videoId => videos[videoId]).filter(video => video);
-    }
-    return [];
-  });
+// const getRelatedVideoIds = (state, videoId) => {
+//   const related = state.videos.related[videoId];
+//   return related ? related.items : [];
+// };
+// export const getRelatedVideos = createSelector(
+//   getRelatedVideoIds,
+//   state => state.videos.byId,
+//   (relatedVideoIds, videos) => {
+//     if (relatedVideoIds) {
+//       // filter kicks out null values we might have
+//       return relatedVideoIds.map(videoId => videos[videoId]).filter(video => video);
+//     }
+//     return [];
+//   });
 
 export const getChannelId = (state, location, name) => {
   const videoId = getSearchParam(location, name);
